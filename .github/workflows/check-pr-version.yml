@@ -1,0 +1,27 @@
+name: ALMOS PR version
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  check-pr-version:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the proposed merge
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Require a version greater than master
+        run: |
+          master_sha=$(git rev-parse HEAD^1)
+          git update-ref refs/remotes/origin/master "$master_sha"
+          python3 -m venv "$RUNNER_TEMP/almos-version-check"
+          "$RUNNER_TEMP/almos-version-check/bin/python" -m pip install packaging
+          "$RUNNER_TEMP/almos-version-check/bin/python" .circleci/check_release_version.py master
