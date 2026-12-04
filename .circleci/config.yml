@@ -324,13 +324,6 @@ jobs:
 
 workflows:
   test-and-coverage:
-    when: |
-      (pipeline.integration_source == "github_app" and (
-        (pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "master")
-        or (pipeline.event.name == "push" and pipeline.git.branch == "master")
-      ))
-      or (pipeline.integration_source != "github_app"
-        and not (pipeline.event.name == "push" and pipeline.git.branch == "master"))
     jobs:
       - build-and-test
 
@@ -344,8 +337,7 @@ workflows:
 
       - check-pr-version:
           filters: |
-            pipeline.integration_source == "github_app"
-            and pipeline.event.name == "pull_request"
+            pipeline.event.name == "pull_request"
             and pipeline.event.github.pull_request.base.ref == "master"
 
       - publish-to-pypi:
@@ -353,10 +345,5 @@ workflows:
           requires:
             - build-and-test
             - codecov-coverage
-          filters: |
-            pipeline.integration_source == "github_app"
-            and pipeline.event.name == "push"
-            and pipeline.event.github.ref == "refs/heads/master"
-            and pipeline.config.ref == "refs/heads/master"
-            and pipeline.git.branch == "master"
+          filters: pipeline.git.branch == "master" and pipeline.event.name == "push"
           serial-group: << pipeline.project.slug >>/pypi-publish
