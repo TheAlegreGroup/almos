@@ -4,11 +4,10 @@ The existing GitHub OAuth pipeline runs the tests and coverage on pushes,
 including pushes to `master`. Scheduled runs also execute the tests and
 coverage. Publication requires a push to `master`.
 
-When CircleCI receives a pull request event targeting `master`, `check-pr-version`
-compares `ALMOS_VERSION` in `almos/package_versions.py` with the current version on
-`master`. Any strictly higher public PEP 440 version passes, including a patch
-release. The OAuth trigger sends push events, so the PR-specific check may be
-absent on an OAuth-only project. Set the version you want to publish in the PR.
+GitHub Actions runs `check-pr-version` on pull requests targeting `master`. It
+compares `ALMOS_VERSION` in the proposed merge with the version on `master`
+used to create that merge. Set a strictly higher public PEP 440 version in
+`almos/package_versions.py` before merging.
 
 `publish-to-pypi` runs on pushes to `master` after `build-and-test` and
 `codecov-coverage` succeed. It checks that `ALMOS_VERSION` is higher than every version
@@ -32,5 +31,10 @@ and uploads them. An unavailable PyPI version check or a missing token fails the
    and not job.ssh.enabled
    ```
 
-4. Configure `check-pr-version` as a required GitHub check only if the active
-   integration reports it on pull requests to `master`.
+4. After the first run reports `check-pr-version`, edit the active `master`
+   ruleset in GitHub **Settings → Rules → Rulesets**. Under **Require status
+   checks to pass**, add `check-pr-version` with **GitHub Actions** as the
+   expected source. Enable **Require branches to be up to date before merging**
+   so a second PR with the same version cannot merge after another PR advances
+   `master`. Remove bypass entries from that ruleset if the check must apply to
+   administrators as well.

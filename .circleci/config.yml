@@ -288,20 +288,6 @@ jobs:
             python -m pip install codecov-cli==11.3.2
             codecovcli upload-process --disable-search --fail-on-error -f /tmp/coverage.xml
 
-  check-pr-version:
-    docker:
-      - image: cimg/python:3.12
-    steps:
-      - checkout
-      - run:
-          name: Install version parser
-          command: python -m pip install packaging
-      - run:
-          name: Require a version bump for PRs into master
-          command: |
-            git fetch --no-tags origin +refs/heads/master:refs/remotes/origin/master
-            python .circleci/check_release_version.py master
-
   publish-to-pypi:
     docker:
       - image: cimg/python:3.12
@@ -334,11 +320,6 @@ workflows:
       - codecov-coverage:
           requires:
             - build-and-test
-
-      - check-pr-version:
-          filters: |
-            pipeline.event.name == "pull_request"
-            and pipeline.event.github.pull_request.base.ref == "master"
 
       - publish-to-pypi:
           context: almos-pypi-publish

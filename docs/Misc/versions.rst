@@ -4,6 +4,9 @@
 Versions
 ========
 
+Version 1.3.5
+   -  Check version increases in GitHub Actions before merging and publish releases from CircleCI OAuth pushes to master.
+
 Version 1.3.4
    -  Update repository, installation, and CI badge links after moving ALMOS to TheAlegreGroup.
 
