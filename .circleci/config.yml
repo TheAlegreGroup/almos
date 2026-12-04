@@ -288,20 +288,6 @@ jobs:
             python -m pip install codecov-cli==11.3.2
             codecovcli upload-process --disable-search --fail-on-error -f /tmp/coverage.xml
 
-  check-pr-version:
-    docker:
-      - image: cimg/python:3.12
-    steps:
-      - checkout
-      - run:
-          name: Install version parser
-          command: python -m pip install packaging
-      - run:
-          name: Require a version bump for PRs into master
-          command: |
-            git fetch --no-tags origin +refs/heads/master:refs/remotes/origin/master
-            python .circleci/check_release_version.py master
-
   publish-to-pypi:
     docker:
       - image: cimg/python:3.12
@@ -324,13 +310,6 @@ jobs:
 
 workflows:
   test-and-coverage:
-    when: |
-      (pipeline.integration_source == "github_app" and (
-        (pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.base.ref == "master")
-        or (pipeline.event.name == "push" and pipeline.git.branch == "master")
-      ))
-      or (pipeline.integration_source != "github_app"
-        and not (pipeline.event.name == "push" and pipeline.git.branch == "master"))
     jobs:
       - build-and-test
 
@@ -342,21 +321,10 @@ workflows:
           requires:
             - build-and-test
 
-      - check-pr-version:
-          filters: |
-            pipeline.integration_source == "github_app"
-            and pipeline.event.name == "pull_request"
-            and pipeline.event.github.pull_request.base.ref == "master"
-
       - publish-to-pypi:
           context: almos-pypi-publish
           requires:
             - build-and-test
             - codecov-coverage
-          filters: |
-            pipeline.integration_source == "github_app"
-            and pipeline.event.name == "push"
-            and pipeline.event.github.ref == "refs/heads/master"
-            and pipeline.config.ref == "refs/heads/master"
-            and pipeline.git.branch == "master"
+          filters: pipeline.git.branch == "master" and pipeline.event.name == "push"
           serial-group: << pipeline.project.slug >>/pypi-publish
