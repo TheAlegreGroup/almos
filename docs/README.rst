@@ -8,11 +8,11 @@
 
 .. badges-start
 
-.. |CircleCI| image:: https://img.shields.io/circleci/build/github/MiguelMartzFdez/almos?label=Circle%20CI&logo=circleci
-   :target: https://app.circleci.com/pipelines/github/MiguelMartzFdez/almos
+.. |CircleCI| image:: https://img.shields.io/circleci/build/github/TheAlegreGroup/almos?label=Circle%20CI&logo=circleci
+   :target: https://app.circleci.com/pipelines/github/TheAlegreGroup/almos
 
-.. |Codecov| image:: https://img.shields.io/codecov/c/github/MiguelMartzFdez/almos?label=Codecov&logo=codecov
-   :target: https://codecov.io/gh/MiguelMartzFdez/almos
+.. |Codecov| image:: https://img.shields.io/codecov/c/github/TheAlegreGroup/almos?label=Codecov&logo=codecov
+   :target: https://codecov.io/gh/TheAlegreGroup/almos
 
 .. |Downloads| image:: https://pepy.tech/badge/almos-kit
    :target: https://pepy.tech/project/almos-kit
@@ -124,7 +124,7 @@ Quick Installation with ``almos.yaml``
 ++++++++++++++++++++++++++++++++++++++
 
 For a quick and reproducible installation, ALMOS provides a Conda
-environment file `almos.yaml <https://github.com/MiguelMartzFdez/almos/tree/master/install>`__,
+environment file `almos.yaml <https://github.com/TheAlegreGroup/almos/tree/master/install>`__,
 that can be used to create the recommended environment.
 
 **1.** Open an Anaconda Prompt (Windows) or a terminal (macOS and Linux), and
@@ -138,7 +138,7 @@ navigate to the directory where you want to create the environment:
 
 .. code-block:: shell
 
-   curl -L -o almos.yaml https://raw.githubusercontent.com/MiguelMartzFdez/almos/master/install/almos.yaml
+   curl -L -o almos.yaml https://raw.githubusercontent.com/TheAlegreGroup/almos/master/install/almos.yaml
 
 **3.** Build the environment using the downloaded YAML file:
 
