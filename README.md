@@ -2,8 +2,8 @@
 #
 ## <p align="center"> ALMOS (Active Learning Molecular Selection)</p>
 
-[![CircleCI](https://img.shields.io/circleci/build/github/MiguelMartzFdez/almos?label=Circle%20CI&logo=circleci)](https://app.circleci.com/pipelines/github/MiguelMartzFdez/almos)
-[![Codecov](https://img.shields.io/codecov/c/github/MiguelMartzFdez/almos?label=Codecov&logo=codecov)](https://codecov.io/gh/MiguelMartzFdez/almos)
+[![CircleCI](https://img.shields.io/circleci/build/github/TheAlegreGroup/almos?label=Circle%20CI&logo=circleci)](https://app.circleci.com/pipelines/github/TheAlegreGroup/almos)
+[![Codecov](https://img.shields.io/codecov/c/github/TheAlegreGroup/almos?label=Codecov&logo=codecov)](https://codecov.io/gh/TheAlegreGroup/almos)
 [![Downloads](https://pepy.tech/badge/almos-kit)](https://pepy.tech/project/almos-kit)
 [![Read the Docs](https://img.shields.io/readthedocs/almos?label=Read%20the%20Docs&logo=readthedocs)](https://almos.readthedocs.io/)
 [![PyPI](https://img.shields.io/pypi/v/almos-kit)](https://pypi.org/project/almos-kit/)
@@ -32,7 +32,7 @@ You can install ALMOS and all required dependencies in one step using the provid
 3. Download the Conda environment file (if you haven’t already):
 
     ```bash
-    curl -O https://raw.githubusercontent.com/MiguelMartzFdez/almos/miguel/install/almos.yaml
+    curl -O https://raw.githubusercontent.com/TheAlegreGroup/almos/master/install/almos.yaml
     ```
 
 4. Create the Conda environment from the downloaded file:

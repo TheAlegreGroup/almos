@@ -22,7 +22,7 @@
 
 ## 💻 Windows
 
-1. Download the installer from **[GitHub Releases](https://github.com/MiguelMartzFdez/almos/releases/)**.
+1. Download the installer from **[GitHub Releases](https://github.com/TheAlegreGroup/almos/releases/)**.
 2. Download `easyalmos-<VERSION>.exe`
 3. Double-click the installer
 4. Follow the setup wizard
@@ -40,7 +40,7 @@ Recommended for Ubuntu and Debian-based distributions.
 
 ### Graphical Installation
 
-1. Download the package from **[GitHub Releases](https://github.com/MiguelMartzFdez/almos/releases/)**.
+1. Download the package from **[GitHub Releases](https://github.com/TheAlegreGroup/almos/releases/)**.
 2. Download `easyalmos-<VERSION>.deb`
 3. Open it with your system package installer
 4. Launch **EasyALMOS** from:
@@ -52,7 +52,7 @@ Recommended for Ubuntu and Debian-based distributions.
 
 ## 🍎 macOS
 
-If a macOS build is published in **[GitHub Releases](https://github.com/MiguelMartzFdez/almos/releases/)**:
+If a macOS build is published in **[GitHub Releases](https://github.com/TheAlegreGroup/almos/releases/)**:
 
 1. Download `easyalmos-<VERSION>.dmg`
 2. Open the downloaded disk image
