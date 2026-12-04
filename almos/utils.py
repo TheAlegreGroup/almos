@@ -64,7 +64,7 @@ Common examples
 
 Documentation
   ReadTheDocs: https://almos.readthedocs.io/en/latest/
-  GitHub:      https://github.com/MiguelMartzFdez/almos
+  GitHub:      https://github.com/TheAlegreGroup/almos
 """
 
 def command_line_args():

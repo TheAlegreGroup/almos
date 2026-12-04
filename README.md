@@ -2,13 +2,11 @@
   <img src="almos/icons/almos_logo.png" alt="ALMOS logo" width="520">
 </p>
 
-<p align="center">
-  <a href="https://app.circleci.com/pipelines/github/MiguelMartzFdez/almos"><img src="https://img.shields.io/circleci/build/github/MiguelMartzFdez/almos?label=Circle%20CI&logo=circleci" alt="CircleCI"></a>
-  <a href="https://codecov.io/gh/MiguelMartzFdez/almos"><img src="https://img.shields.io/codecov/c/github/MiguelMartzFdez/almos?label=Codecov&logo=codecov" alt="Codecov"></a>
-  <a href="https://pepy.tech/project/almos-kit"><img src="https://pepy.tech/badge/almos-kit" alt="Downloads"></a>
-  <a href="https://almos.readthedocs.io/"><img src="https://img.shields.io/readthedocs/almos?label=Read%20the%20Docs&logo=readthedocs" alt="Read the Docs"></a>
-  <a href="https://pypi.org/project/almos-kit/"><img src="https://img.shields.io/pypi/v/almos-kit?cacheSeconds=300" alt="PyPI"></a>
-</p>
+[![CircleCI](https://img.shields.io/circleci/build/github/TheAlegreGroup/almos?label=Circle%20CI&logo=circleci)](https://app.circleci.com/pipelines/github/TheAlegreGroup/almos)
+[![Codecov](https://img.shields.io/codecov/c/github/TheAlegreGroup/almos?label=Codecov&logo=codecov)](https://codecov.io/gh/TheAlegreGroup/almos)
+[![Downloads](https://pepy.tech/badge/almos-kit)](https://pepy.tech/project/almos-kit)
+[![Read the Docs](https://img.shields.io/readthedocs/almos?label=Read%20the%20Docs&logo=readthedocs)](https://almos.readthedocs.io/)
+[![PyPI](https://img.shields.io/pypi/v/almos-kit)](https://pypi.org/project/almos-kit/)
 
 ---
 
@@ -28,7 +26,9 @@ Choose the installation method that best fits your workflow.
 
 The easiest way to use **ALMOS** is through the **EasyALMOS** desktop application.
 
-✅ No Python installation required.
+    ```bash
+    curl -O https://raw.githubusercontent.com/TheAlegreGroup/almos/master/install/almos.yaml
+    ```
 
 ✅ No Conda configuration.
 

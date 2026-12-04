@@ -6,7 +6,6 @@ version: 2.1
 # enabling you to create encapsulated, parameterized commands, jobs, and executors.
 orbs:
   python: circleci/python@2.1.1
-  codecov: codecov/codecov@3.2.4
 
 jobs:
   build-and-test:
@@ -269,8 +268,7 @@ jobs:
             # Run the full test suite on Windows.
             python -m pytest -v --cov=almos --cov-report=xml --cov-report=term
 
-  # The Codecov orb may not work reliably inside the Miniconda Docker image,
-  # so the coverage report is stored in a workspace and uploaded from a standard Python image.
+  # Upload the combined coverage report from the test job's workspace.
   codecov-coverage:
     docker:
       - image: cimg/python:3.12
@@ -283,10 +281,12 @@ jobs:
       # Checkout is required so Codecov can correctly map coverage to the repository.
       - checkout
 
-      # Upload the coverage report generated in the build-and-test job.
-      - codecov/upload:
-          file: /tmp/coverage.xml
-          token: CODECOV_TOKEN
+      - run:
+          name: Upload coverage with the Codecov CLI
+          command: |
+            : "${CODECOV_TOKEN:?Set CODECOV_TOKEN in the CircleCI project environment}"
+            python -m pip install codecov-cli==11.3.2
+            codecovcli upload-process --disable-search --fail-on-error -f /tmp/coverage.xml
 
   check-pr-version:
     docker:

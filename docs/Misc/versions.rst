@@ -4,6 +4,9 @@
 Versions
 ========
 
+Version 1.3.4
+   -  Update repository, installation, and CI badge links after moving ALMOS to TheAlegreGroup.
+
 Version 1.3.3
    -  Refresh EasyALMOS with a consistent light theme for forms, dropdowns, dialogs, and an expandable workflow log.
    -  Show live Clustering and Active Learning milestones with counts reported by ALMOS and preserve completed steps when a run is stopped or fails.
@@ -28,5 +31,5 @@ Version 1.2.0
    -  Improve EasyALMOS startup, runtime recovery, and macOS architecture handling.
    -  Run private runtime cleanup during silent Windows uninstallation.
 
-Version 1.1.0 [`url <https://github.com/MiguelMartzFdez/almos/releases/tag/1.1.0>`__]
+Version 1.1.0 [`url <https://github.com/TheAlegreGroup/almos/releases/tag/1.1.0>`__]
    -  Active Learning (AL) documentation and public API naming update.

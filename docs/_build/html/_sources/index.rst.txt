@@ -6,7 +6,7 @@
    :start-after: badges-start
    :end-before: badges-end
 
-.. _github: https://github.com/MiguelMartzFdez/almos
+.. _github: https://github.com/TheAlegreGroup/almos
 
 .. include:: README.rst
    :start-after: checkboxes-start
@@ -34,7 +34,7 @@ Typical commands:
 
 .. code-block:: shell
 
-   curl -L -o almos.yaml https://raw.githubusercontent.com/MiguelMartzFdez/almos/master/install/almos.yaml
+   curl -L -o almos.yaml https://raw.githubusercontent.com/TheAlegreGroup/almos/master/install/almos.yaml
    conda env create -f almos.yaml
    conda activate almos
    cluster --input EXAMPLE.csv --name Name

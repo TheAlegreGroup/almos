@@ -21,8 +21,8 @@ setup(
         "active learning",
         "automated",
     ],
-    url="https://github.com/MiguelMartzFdez/almos",
-    download_url=f"https://github.com/MiguelMartzFdez/almos/archive/refs/tags/{version}.tar.gz",
+    url="https://github.com/TheAlegreGroup/almos",
+    download_url=f"https://github.com/TheAlegreGroup/almos/archive/refs/tags/{version}.tar.gz",
     classifiers=[
         "Development Status :: 5 - Production/Stable",  # Chose either "3 - Alpha", "4 - Beta" or "5 - Production/Stable" as the current state of your package
         "Intended Audience :: Developers",  # Define that your audience are developers
